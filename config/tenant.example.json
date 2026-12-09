@@ -1,0 +1,8 @@
+{
+  "TenantId": "00000000-0000-0000-0000-000000000000",
+  "PrimaryDomain": "contoso.com",
+  "SharePointAdminUrl": "https://contoso-admin.sharepoint.com",
+  "PnPClientId": "00000000-0000-0000-0000-000000000000",
+  "OutputRoot": "./reports",
+  "Comment": "Modele documentaire uniquement : les scripts prennent des parametres explicites. Aucun secret."
+}

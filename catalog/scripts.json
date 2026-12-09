@@ -1,0 +1,442 @@
+[
+  {
+    "Id": "M365-001",
+    "Path": "scripts/00-Setup/Test-Prerequisites.ps1",
+    "Description": "Controle PowerShell et modules locaux.",
+    "Service": "Local/Connexion",
+    "Permissions": "Selon service ; installation en CurrentUser",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-002",
+    "Path": "scripts/00-Setup/Install-Dependencies.ps1",
+    "Description": "Installation de modules PSGallery CurrentUser, sans installation automatique a la livraison.",
+    "Service": "Local/Connexion",
+    "Permissions": "Selon service ; installation en CurrentUser",
+    "Mode": "Ecriture locale protegee"
+  },
+  {
+    "Id": "M365-003",
+    "Path": "scripts/00-Setup/Connect-M365.ps1",
+    "Description": "Connexion interactive explicite a un service, a dot-sourcer.",
+    "Service": "Local/Connexion",
+    "Permissions": "Selon service ; installation en CurrentUser",
+    "Mode": "Connexion"
+  },
+  {
+    "Id": "M365-004",
+    "Path": "scripts/00-Setup/Disconnect-M365.ps1",
+    "Description": "Deconnexion des sessions de la console.",
+    "Service": "Local/Connexion",
+    "Permissions": "Selon service ; installation en CurrentUser",
+    "Mode": "Deconnexion"
+  },
+  {
+    "Id": "M365-005",
+    "Path": "scripts/10-Discovery/Export-EntraUsers.ps1",
+    "Description": "Inventaire utilisateurs, synchronisation, licences et plans de service.",
+    "Service": "Graph",
+    "Permissions": "User.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-006",
+    "Path": "scripts/10-Discovery/Export-TenantDomains.ps1",
+    "Description": "Organisation et domaines verifies, type de federation.",
+    "Service": "Graph",
+    "Permissions": "Domain.Read.All + Organization.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-007",
+    "Path": "scripts/10-Discovery/Export-LicenseInventory.ps1",
+    "Description": "SKU souscrits, capacites et consommation declaree.",
+    "Service": "Graph",
+    "Permissions": "Organization.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-008",
+    "Path": "scripts/10-Discovery/Export-EntraGroups.ps1",
+    "Description": "Groupes, types, regles dynamiques et proprietes de synchronisation.",
+    "Service": "Graph",
+    "Permissions": "Group.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-009",
+    "Path": "scripts/10-Discovery/Export-EntraDevices.ps1",
+    "Description": "Objets appareils Entra ; ce n'est pas un inventaire Intune.",
+    "Service": "Graph",
+    "Permissions": "Device.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-010",
+    "Path": "scripts/10-Discovery/Export-ConditionalAccess.ps1",
+    "Description": "Politiques Conditional Access, sans les modifier.",
+    "Service": "Graph",
+    "Permissions": "Policy.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-011",
+    "Path": "scripts/10-Discovery/Export-AppRegistrations.ps1",
+    "Description": "Applications et metadonnees de certificats/secrets ; pas leurs valeurs.",
+    "Service": "Graph",
+    "Permissions": "Application.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-012",
+    "Path": "scripts/10-Discovery/Export-ServicePrincipals.ps1",
+    "Description": "Applications d'entreprise et statut, sans extraire de tokens.",
+    "Service": "Graph",
+    "Permissions": "Application.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-013",
+    "Path": "scripts/10-Discovery/Export-AuthenticationRegistration.ps1",
+    "Description": "Rapport d'enregistrement MFA/SSPR ; pas une preuve de MFA imposee.",
+    "Service": "Graph",
+    "Permissions": "AuditLog.Read.All (role Reports Reader + licence selon Microsoft)",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-014",
+    "Path": "scripts/10-Discovery/Export-DirectoryRoles.ps1",
+    "Description": "Affectations de roles actives (hors eligibilites PIM).",
+    "Service": "Graph",
+    "Permissions": "RoleManagement.Read.Directory",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-015",
+    "Path": "scripts/10-Discovery/Export-GroupMembers.ps1",
+    "Description": "Membres directs de groupes selectionnes.",
+    "Service": "Graph",
+    "Permissions": "GroupMember.Read.All ; Member.Read.Hidden pour membres caches ; droits type pour details",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-016",
+    "Path": "scripts/10-Discovery/Export-SignInLogs.ps1",
+    "Description": "Connexions sur une fenetre UTC bornee.",
+    "Service": "Graph",
+    "Permissions": "AuditLog.Read.All ; licence Entra/retention et role adapte",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-017",
+    "Path": "scripts/10-Discovery/Export-ExchangeMailboxes.ps1",
+    "Description": "Boites aux lettres, tailles, archivage, retention et limites.",
+    "Service": "Exchange",
+    "Permissions": "View-Only Recipients + droits Get-EXOMailboxStatistics",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-018",
+    "Path": "scripts/10-Discovery/Export-MailboxPermissions.ps1",
+    "Description": "FullAccess, SendAs et SendOnBehalf sur les boites selectionnees.",
+    "Service": "Exchange",
+    "Permissions": "View-Only Recipients + droits Get-MailboxPermission/Get-RecipientPermission",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-019",
+    "Path": "scripts/10-Discovery/Export-MailFlowConfiguration.ps1",
+    "Description": "Domaines acceptes, connecteurs et regles de transport ; export documentaire.",
+    "Service": "Exchange",
+    "Permissions": "View-Only Configuration + droits lecture regles/connecteurs",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-020",
+    "Path": "scripts/10-Discovery/Export-MigrationStatus.ps1",
+    "Description": "Etat des batches et utilisateurs de migration Exchange, sans contenu des messages.",
+    "Service": "Exchange",
+    "Permissions": "Migration (lecture)",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-021",
+    "Path": "scripts/10-Discovery/Export-TeamsInventory.ps1",
+    "Description": "Equipes visibles par le compte et canaux ; ne recense pas les chats.",
+    "Service": "Teams",
+    "Permissions": "Teams Administrator ou visibilite limitee au compte",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-022",
+    "Path": "scripts/10-Discovery/Export-TeamsPolicies.ps1",
+    "Description": "Politiques de reunion, messagerie et federation ; definitions seulement.",
+    "Service": "Teams",
+    "Permissions": "Teams Administrator (lecture)",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-023",
+    "Path": "scripts/10-Discovery/Export-SharePointSites.ps1",
+    "Description": "Sites SharePoint/OneDrive, quotas et partage.",
+    "Service": "PnP",
+    "Permissions": "SharePoint Administrator ; app PnP deleguee et consentement approprie",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-024",
+    "Path": "scripts/10-Discovery/Export-SharePointLibraries.ps1",
+    "Description": "Bibliotheques documentaires d'un site et versioning.",
+    "Service": "PnP",
+    "Permissions": "Lecture du site via application PnP deleguee",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-025",
+    "Path": "scripts/20-Readiness/Test-IdentityMapping.ps1",
+    "Description": "Syntaxe et doublons du mapping d'identites.",
+    "Service": "Local",
+    "Permissions": "Aucun",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-026",
+    "Path": "scripts/20-Readiness/Test-MigrationWave.ps1",
+    "Description": "Validation d'une vague Exchange RemoteMove.",
+    "Service": "Local",
+    "Permissions": "Aucun",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-027",
+    "Path": "scripts/20-Readiness/Export-OnPremADUsers.ps1",
+    "Description": "Inventaire Active Directory source.",
+    "Service": "AD/RSAT",
+    "Permissions": "Lecture de l'OU ; serveur et SearchBase explicites",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-028",
+    "Path": "scripts/20-Readiness/Test-DomainDns.ps1",
+    "Description": "Observation DNS mail avant/apres bascule.",
+    "Service": "Local/DNS",
+    "Permissions": "Resolve-DnsName Windows ; acces DNS",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-029",
+    "Path": "scripts/20-Readiness/Test-FileShareReadiness.ps1",
+    "Description": "Precontrole chemins/noms/tailles des fichiers source.",
+    "Service": "Local",
+    "Permissions": "Lecture du partage ; ACL, reparse points et limitations SPMT a analyser separément",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-030",
+    "Path": "scripts/20-Readiness/Test-TargetUsers.ps1",
+    "Description": "Verification des utilisateurs cibles.",
+    "Service": "Graph",
+    "Permissions": "User.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-031",
+    "Path": "scripts/20-Readiness/New-MigrationWaves.ps1",
+    "Description": "Generation de vagues CSV locales.",
+    "Service": "Local",
+    "Permissions": "Aucun",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-032",
+    "Path": "scripts/50-Validation/Compare-CsvSnapshots.ps1",
+    "Description": "Comparaison avant/apres par cle unique.",
+    "Service": "Local",
+    "Permissions": "Aucun ; snapshots non vides et meme schema",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-033",
+    "Path": "scripts/30-Administration/Set-UsageLocationFromCsv.ps1",
+    "Description": "Definir UsageLocation a partir d'un CSV.",
+    "Service": "Graph",
+    "Permissions": "User.ReadWrite.All ; role User Administrator approprie",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-034",
+    "Path": "scripts/30-Administration/Set-UserLicensesFromCsv.ps1",
+    "Description": "Ajouter des licences sans retrait.",
+    "Service": "Graph",
+    "Permissions": "LicenseAssignment.ReadWrite.All + User.Read.All + Organization.Read.All ; License Administrator",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-035",
+    "Path": "scripts/30-Administration/Add-GroupMembersFromCsv.ps1",
+    "Description": "Ajouter des membres aux groupes cloud statiques.",
+    "Service": "Graph",
+    "Permissions": "GroupMember.ReadWrite.All + Group.Read.All + User.Read.All ; Groups Administrator ; Member.Read.Hidden si necessaire",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-036",
+    "Path": "scripts/30-Administration/Grant-MailboxDelegationFromCsv.ps1",
+    "Description": "Accorder FullAccess/SendAs, sans retrait.",
+    "Service": "Exchange",
+    "Permissions": "Mail Recipients/permissions delegates Exchange RBAC",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-037",
+    "Path": "scripts/30-Administration/Set-MailboxRegionalSettingsFromCsv.ps1",
+    "Description": "Configurer langue et fuseau des boites.",
+    "Service": "Exchange",
+    "Permissions": "Mail Recipients ; fuseaux Windows sur poste Windows",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-038",
+    "Path": "scripts/30-Administration/Set-TeamsUserPoliciesFromCsv.ps1",
+    "Description": "Assigner des politiques Teams utilisateur existantes.",
+    "Service": "Teams",
+    "Permissions": "Teams Administrator ; assignations directes prioritaires aux groupes",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-039",
+    "Path": "scripts/30-Administration/Set-SharePointSiteQuotaFromCsv.ps1",
+    "Description": "Definir les quotas SharePoint (mode manuel).",
+    "Service": "PnP",
+    "Permissions": "SharePoint Administrator ; PnP tenant permissions",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-040",
+    "Path": "scripts/40-Migration/New-ExchangeRemoteMoveBatch.ps1",
+    "Description": "Creer un batch hybride Exchange sans demarrage.",
+    "Service": "Exchange",
+    "Permissions": "Migration RBAC ; hybride/HCW/MRSProxy et endpoint valides",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-041",
+    "Path": "scripts/40-Migration/Start-ExchangeMigrationBatch.ps1",
+    "Description": "Demarrer un batch hybride Exchange.",
+    "Service": "Exchange",
+    "Permissions": "Migration RBAC ; completion : bascule irreversible sans procedure specifique",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-042",
+    "Path": "scripts/40-Migration/Stop-ExchangeMigrationBatch.ps1",
+    "Description": "Arreter la synchronisation de un batch hybride Exchange.",
+    "Service": "Exchange",
+    "Permissions": "Migration RBAC ; completion : bascule irreversible sans procedure specifique",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-043",
+    "Path": "scripts/40-Migration/Complete-ExchangeMigrationBatch.ps1",
+    "Description": "Completer et basculer un batch hybride Exchange.",
+    "Service": "Exchange",
+    "Permissions": "Migration RBAC ; completion : bascule irreversible sans procedure specifique",
+    "Mode": "Ecriture protegee"
+  },
+  {
+    "Id": "M365-044",
+    "Path": "scripts/10-Discovery/Export-IntuneDevices.ps1",
+    "Description": "Appareils geres Intune et etat de conformite declare.",
+    "Service": "Graph",
+    "Permissions": "DeviceManagementManagedDevices.Read.All ; licence et role Intune",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-045",
+    "Path": "scripts/60-Audits/Get-AppCredentialExpiry.ps1",
+    "Description": "Secrets/certificats d'applications expirant prochainement.",
+    "Service": "Graph",
+    "Permissions": "Application.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-046",
+    "Path": "scripts/60-Audits/Get-InactiveGuestCandidates.ps1",
+    "Description": "Invites sans connexion reussie recente : candidats de revue.",
+    "Service": "Graph",
+    "Permissions": "User.Read.All + AuditLog.Read.All ; Entra P1/P2 pour signInActivity",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-047",
+    "Path": "scripts/60-Audits/Get-LicenseCapacity.ps1",
+    "Description": "Capacite disponible des licences par SKU.",
+    "Service": "Graph",
+    "Permissions": "Organization.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-048",
+    "Path": "scripts/60-Audits/Get-ExternalMailboxForwarding.ps1",
+    "Description": "Transferts mailbox configures a analyser.",
+    "Service": "Exchange",
+    "Permissions": "View-Only Recipients",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-049",
+    "Path": "scripts/60-Audits/Get-InboxForwardingRules.ps1",
+    "Description": "Regles Inbox avec transfert ou redirection.",
+    "Service": "Exchange",
+    "Permissions": "RBAC Get-InboxRule ; droits de lecture boites",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-050",
+    "Path": "scripts/60-Audits/Get-OAuthConsentGrants.ps1",
+    "Description": "Consentements OAuth delegues.",
+    "Service": "Graph",
+    "Permissions": "DelegatedPermissionGrant.Read.All",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-051",
+    "Path": "scripts/60-Audits/Export-AppRoleAssignments.ps1",
+    "Description": "Permissions applicatives et definitions de roles.",
+    "Service": "Graph",
+    "Permissions": "Application.Read.All ; N+1 appels, surveiller throttling",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-052",
+    "Path": "scripts/50-Validation/Test-MigratedMailboxes.ps1",
+    "Description": "Verification technique des boites apres migration.",
+    "Service": "Exchange",
+    "Permissions": "View-Only Recipients + Get-EXOMailboxStatistics",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-053",
+    "Path": "scripts/70-Utilities/Export-ServiceHealth.ps1",
+    "Description": "Sante des services et incidents Microsoft.",
+    "Service": "Graph",
+    "Permissions": "ServiceHealth.Read.All ; role Service Support/Global Reader selon acces",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-054",
+    "Path": "scripts/70-Utilities/Export-MessageCenter.ps1",
+    "Description": "Veille des changements Message Center.",
+    "Service": "Graph",
+    "Permissions": "ServiceMessage.Read.All ; role de lecture adapte",
+    "Mode": "Lecture"
+  },
+  {
+    "Id": "M365-055",
+    "Path": "scripts/70-Utilities/Get-ScriptCatalogue.ps1",
+    "Description": "Recherche dans la base locale des scripts sans les executer.",
+    "Service": "Local",
+    "Permissions": "Aucun",
+    "Mode": "Lecture"
+  }
+]

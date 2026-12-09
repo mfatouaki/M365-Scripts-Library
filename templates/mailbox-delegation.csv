@@ -1,0 +1,2 @@
+Mailbox,Trustee,Permission,AutoMapping
+shared@contoso.com,alice@contoso.com,FullAccess,false
